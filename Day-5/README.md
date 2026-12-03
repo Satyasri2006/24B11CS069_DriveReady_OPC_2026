@@ -53,4 +53,65 @@ Integrated the FAQ retrieval tool with the existing bookshop agent alongside the
 - `log_order()` – Validates and records customer orders.
 - `search_faq()` – Retrieves relevant information from the FAQ knowledge base.
 
-The system instructions ensure that policy-related responses are based on retrieved information. If the required information is unavailable, the
+The system instructions ensure that policy-related responses are based on retrieved information. If the required information is unavailable, the assistant responds with "I'll check with the owner."
+
+### 4. Adding Conversational Memory
+
+Introduced LangGraph's `InMemorySaver` as a checkpointer to preserve conversation state.
+
+Used `thread_id` to maintain separate conversations for different customers. This allows the assistant to remember previously shared information and use it when responding to follow-up questions.
+
+## Technologies and Libraries Used
+
+- Python
+- LangChain
+- LangChain Groq
+- LangGraph
+- ChromaDB
+- Pydantic
+- Google Colab
+- Google Sheets
+- `gspread`
+- `InMemorySaver`
+
+## Workflow
+
+1. A customer submits a question to the bookshop assistant.
+2. The LLM identifies the type of request.
+3. For policy-related questions, the agent invokes `search_faq()`.
+4. ChromaDB performs semantic retrieval and returns relevant FAQ entries.
+5. The LLM uses the retrieved information to formulate a response.
+6. The checkpointer maintains conversation state using the customer's `thread_id`.
+7. The assistant uses previous interactions when answering follow-up questions.
+
+## Example Interactions
+
+**Example 1 – Delivery Enquiry**
+
+Customer: "Do you deliver? My order is about ₹1,300."
+
+The assistant retrieves the delivery policy and uses it to explain the delivery charges and applicable conditions.
+
+**Example 2 – Gift Message**
+
+Customer: "Can I have a custom message on the book's gift wrapping?"
+
+The assistant retrieves the gift-message policy and explains the available option.
+
+**Example 3 – Cancellation Enquiry**
+
+Customer: "Can I cancel tomorrow morning if I pick up tomorrow evening?"
+
+The assistant retrieves the cancellation policy and explains the applicable conditions.
+
+**Example 4 – Conversational Memory**
+
+Customer: "What's my name, and will I pay for delivery?"
+
+The assistant uses the previous conversation associated with the same `thread_id` to recall the customer's name and retrieve the relevant delivery information.
+
+## Outcome
+
+Successfully extended the Rabbit Hole Bookshop assistant with a ChromaDB-powered FAQ retrieval system and conversational checkpointing.
+
+This exercise demonstrated how RAG can provide more contextually relevant and knowledge-grounded responses, while LangGraph checkpointing helps maintain conversation state across multiple interactions.
