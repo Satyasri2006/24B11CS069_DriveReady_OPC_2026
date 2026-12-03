@@ -1,40 +1,56 @@
-# Day 5 – RAG, Embeddings and Vector Databases
+# Day 5 – Implementing RAG and Conversational Memory
 
 ## Overview
 
-Day 5 introduced Retrieval-Augmented Generation (RAG), a technique that allows an AI assistant to retrieve relevant information from an external knowledge source before generating a response.
+Day 5 focused on implementing Retrieval-Augmented Generation (RAG) to help an AI assistant retrieve relevant information from a predefined knowledge base before generating responses.
 
-I explored how documents can be divided into smaller chunks, converted into embeddings and stored in a vector database for semantic retrieval.
+Building on the Day-4 bookshop ordering agent, I integrated ChromaDB to store and retrieve frequently asked questions and store policies. I also explored LangGraph checkpointing to maintain conversational context across multiple interactions.
 
 ## Concepts Learned
 
 - Understanding Retrieval-Augmented Generation (RAG).
-- Splitting documents into smaller chunks.
-- Understanding text embeddings and semantic similarity.
-- Exploring vector databases.
-- Storing and retrieving information using ChromaDB.
-- Understanding how retrieved context improves LLM responses.
-- Combining retrieval tools with an AI agent.
-- Exploring conversation state and memory using LangGraph.
+- Creating and managing collections in ChromaDB.
+- Storing documents using unique IDs.
+- Using `upsert()` to add or update knowledge-base entries.
+- Performing semantic search using vector similarity.
+- Retrieving relevant documents based on user queries.
+- Creating custom retrieval tools using LangChain's `@tool` decorator.
+- Integrating RAG into an existing AI agent.
+- Understanding conversational state and memory.
+- Using LangGraph's `InMemorySaver` for checkpointing.
+- Managing conversations using `thread_id`.
 
-## Mini Project – The Rabbit Hole Bookshop Assistant
+## Project – The Rabbit Hole Bookshop Assistant
 
-Explored the use of RAG to provide the Rabbit Hole Bookshop assistant with access to a structured knowledge base.
+Enhanced the existing Rabbit Hole Bookshop assistant by introducing a retrieval-based FAQ system.
 
-The knowledge base can contain information about book categories, descriptions, store policies, reservations and other customer-related information.
+### 1. Creating the Knowledge Base
 
-Instead of depending only on the model's general knowledge, the assistant can retrieve relevant information to generate more grounded responses.
+Created a predefined FAQ collection containing information about:
 
-## Technologies Used
+- Delivery charges and delivery coverage.
+- Accepted payment methods and advance payments.
+- Order cancellation policies.
+- Gift-wrapping charges.
+- Custom gift messages.
+- Bulk-order discounts.
+- Book pickup timings.
 
-- Python
-- LangChain
-- LangGraph
-- ChromaDB
-- Embeddings
-- Vector Search
-- RAG
+These FAQs are stored in a ChromaDB collection named `rabbit_hole_bookshop_faq`.
 
-## Outcome
+### 2. Implementing Semantic Search
 
-Understood how RAG combines information retrieval with language generation and how vector databases help an AI assistant find relevant information from a knowledge base.
+Created a custom tool called `search_faq()` that accepts a customer's question and retrieves the three most relevant FAQ entries from ChromaDB.
+
+This allows the assistant to identify relevant policies even when customers phrase their questions differently from the stored FAQ descriptions.
+
+### 3. Integrating RAG with the AI Agent
+
+Integrated the FAQ retrieval tool with the existing bookshop agent alongside the previous tools:
+
+- `get_price()` – Retrieves book prices and calculates order totals.
+- `is_open()` – Checks bookshop opening hours.
+- `log_order()` – Validates and records customer orders.
+- `search_faq()` – Retrieves relevant information from the FAQ knowledge base.
+
+The system instructions ensure that policy-related responses are based on retrieved information. If the required information is unavailable, the
