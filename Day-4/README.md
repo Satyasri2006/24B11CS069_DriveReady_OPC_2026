@@ -1,38 +1,20 @@
-# Day 4 – Building Tool-Enabled AI Agents
+# Day 4 – Building a Tool-Calling AI Agent with LangChain
 
 ## Overview
 
-Day 4 focused on extending AI assistants beyond text generation by introducing tool calling. I explored how an agent can identify when a task requires an external function and use the appropriate tool to complete it.
+Day 4 focused on developing an AI agent that can interact with external tools to perform practical tasks. Instead of simply generating text responses, the agent can invoke predefined Python functions, retrieve information and perform actions based on customer requests.
+
+For this implementation, I developed an order-assistance system for **The Rabbit Hole Bookshop**, integrating LangChain, the Groq LLM and Google Sheets.
 
 ## Concepts Learned
 
-- Understanding tool calling in AI agents.
-- Creating custom Python tools.
-- Using the `@tool` decorator.
-- Defining tool descriptions and input parameters.
-- Understanding how an agent selects and invokes tools.
-- Connecting multiple tools to an AI agent.
-- Exploring tool execution and result handling.
-- Handling errors during tool execution.
-
-## Mini Project – The Rabbit Hole Bookshop Assistant
-
-Explored how tool integration can improve the bookshop assistant by allowing it to perform specific tasks through predefined functions.
-
-Potential bookshop operations include:
-
-- Retrieving information about books and genres.
-- Providing recommendations based on customer interests.
-- Checking predefined store policies.
-- Supporting customer enquiries about reservations and gift wrapping.
-
-## Technologies Used
-
-- Python
-- LangChain
-- LLM API
-- Custom Python Tools
-
-## Outcome
-
-Learned how to connect Python functions with an AI agent and explored how tool calling allows an assistant to perform task-specific operations instead of relying entirely on generated responses.
+- Understanding tool calling and how AI agents interact with external functions.
+- Creating custom tools using LangChain's `@tool` decorator.
+- Defining tool descriptions and parameters to guide tool selection.
+- Using `create_agent()` to build an agent with multiple tools.
+- Integrating Groq's LLM using `ChatGroq`.
+- Using Pydantic models for structured data validation.
+- Implementing input validation with `BaseModel`, `Field` and `Literal`.
+- Connecting Python applications with Google Sheets using `gspread`.
+- Maintaining conversational context using chat history.
+- Handling errors during agent execution and tool
