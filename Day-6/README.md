@@ -1,44 +1,35 @@
-# Day 6 – Intent-Based Routing Using LangGraph
+# Day 6 – Intent-Based Routing with LangGraph
 
 ## Overview
 
-Day 6 focused on building structured AI workflows using LangGraph. I explored how user messages can be classified based on their intent and directed to different processing paths.
+Day 6 focused on building structured AI workflows using LangGraph. The objective was to classify customer messages based on their intent and route them to the appropriate processing agent.
 
-This approach helps organize an AI assistant by separating different types of requests instead of handling every query through the same workflow.
+For this exercise, I extended The Rabbit Hole Bookshop assistant by implementing an intent-classification system with separate agents for handling customer orders and frequently asked questions.
 
 ## Concepts Learned
 
-- Introduction to LangGraph and graph-based workflows.
-- Understanding StateGraph and shared state.
-- Creating nodes for individual processing tasks.
-- Defining edges between nodes.
-- Implementing conditional edges.
-- Understanding intent classification.
-- Creating routing functions.
-- Compiling and executing a graph.
-- Managing different paths based on user input.
+- Understanding LangGraph and graph-based workflows.
+- Creating structured application state using `TypedDict`.
+- Defining workflow nodes using `StateGraph`.
+- Understanding START and END nodes.
+- Implementing intent classification using an LLM.
+- Using Pydantic models with `Literal` to define structured outputs.
+- Working with `PydanticOutputParser` to parse model responses.
+- Implementing conditional edges for dynamic routing.
+- Creating specialized agents for different tasks.
+- Visualizing workflows using Mermaid diagrams.
+- Streaming graph execution updates using `graph.stream()`.
 
-## Mini Project – The Rabbit Hole Bookshop Assistant
+## Project – The Rabbit Hole Bookshop Assistant
 
-Explored intent-based routing to organize customer interactions within the Rabbit Hole Bookshop assistant.
+Developed an intent-based routing system that directs customer messages to different processing paths depending on their purpose.
 
-Customer queries can be categorized into different types:
+### 1. Defining the Workflow State
 
-- **Book Enquiries:** Questions about books, authors, genres and availability.
-- **Recommendations:** Requests for suggestions based on interests and budgets.
-- **General Queries:** Greetings, store-related questions and other conversations.
+Created a `BookshopState` using `TypedDict` with three keys:
 
-Based on the identified intent, the workflow can direct the query to the appropriate handling path.
+- `message` – Stores the customer's input.
+- `intent` – Stores the classified intent.
+- `reply` – Stores the generated response.
 
-## Technologies Used
-
-- Python
-- LangGraph
-- LangChain
-- LLM API
-- StateGraph
-- Conditional Routing
-
-## Outcome
-
-Learned how to create graph-based conversational workflows and use intent classification and conditional routing to organize the behaviour of an AI assistant.
+### 2. Implement
